@@ -27,6 +27,10 @@ modules:
     kind: core
     ci: true
     desc: "The shared <code>filesystem.Filesystem</code> contract every driver implements — Read/Write/List/Stat/MkDir/Rename and friends. <strong>v0.6.0 adds <code>TimesReader</code></strong>: all four file times in one call, where a time a format does not keep is <em>not recorded</em> (never a zero <code>time.Time</code> that would be written out as 1601 or 1970) and each time reports its resolution. No cgo, no root."
+  - name: lockedfs
+    kind: core
+    ci: true
+    desc: "Serialise a driver behind one mutex <strong>without losing an optional capability</strong> (<code>Opener</code>, <code>Truncater</code>, <code>TimesReader</code>&hellip;), and latch the first failed fsync so a retry cannot report a lost write as durable. 100% covered, race-tested, no allocation per call."
   - name: cpio
     kind: core
     ci: true
