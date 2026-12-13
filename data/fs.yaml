@@ -162,7 +162,7 @@ modules:
   - name: s3
     kind: tool
     ci: true
-    desc: "An S3-compatible object API over any driver here."
+    desc: "An S3-compatible object API over any driver here: <code>ListObjectsV2</code> (paged and work-bounded, <code>max-keys</code> capped at 1000, continuation tokens), <code>HeadObject</code>, ranged <code>GetObject</code>, and, unless <code>ReadOnly</code> is set, <code>PutObject</code>, <code>DeleteObject</code> and <code>DeleteObjects</code> (<strong>v0.7.0</strong>). Multipart upload is not implemented yet."
   - name: osfs
     kind: driver
     ci: true
