@@ -102,7 +102,7 @@ modules:
   - name: ntfs
     kind: driver
     ci: true
-    desc: "Windows NT filesystem — minimal in-image blob model (NOT the real NTFS on-disk format); a separate read-only real-NTFS reader parses the genuine on-disk structures. Read, write, format and volume label; <strong>v0.5.0: the real-NTFS reader reports creation, modification, change and access times</strong> (100 ns, from <code>$STANDARD_INFORMATION</code>). Bounds input-driven allocations: a data run must lie inside the image, and reads are capped at <code>DefaultMaxDataSize</code> (lowered or raised with <code>SetMaxDataSize</code>)."
+    desc: "Windows NT filesystem — minimal in-image blob model (NOT the real NTFS on-disk format); a separate read-only real-NTFS reader parses the genuine on-disk structures. Read, write, format and volume label; <strong>v0.5.0: the real-NTFS reader reports creation, modification, change and access times</strong> (100 ns, from <code>$STANDARD_INFORMATION</code>). Bounds input-driven allocations: a data run must lie inside the image, and reads are capped at <code>DefaultMaxDataSize</code> (lowered or raised with <code>SetMaxDataSize</code>). <strong>v0.7.0: Extents</strong> maps a file's <code>$DATA</code> to its physical byte ranges on the volume; <strong>v0.7.1 and v0.7.2</strong> refuse a stale reference (a reused or freed record, or an extension record that does not point back to its base) with <code>ErrStaleReference</code>."
   - name: oci
     kind: driver
     ci: true
